@@ -97,6 +97,13 @@ data class Coord(val x: Long, val y: Long) : Comparable<Coord> {
     operator fun unaryMinus(): Coord {
         return Coord(-x, -y)
     }
+
+    companion object {
+        fun parse(data: String): Coord {
+            val nums = Utils.extractLongs(data)
+            return Coord(nums[0], nums[1])
+        }
+    }
 }
 
 data class Vector(val pos: Coord, val delta: Delta) {

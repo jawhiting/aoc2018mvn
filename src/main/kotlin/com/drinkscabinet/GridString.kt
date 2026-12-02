@@ -18,6 +18,10 @@ class GridString(val default: Char = '.', val ignoreDefault: Boolean = false) {
         return chars.getOrDefault(coord, default)
     }
 
+    operator fun get(x: Long, y: Long): Char {
+        return get(Coord(x, y),)
+    }
+
     operator fun set(coord: Coord, char: Char) {
         if (ignoreDefault && char == default) {
             chars.remove(coord)
@@ -25,6 +29,10 @@ class GridString(val default: Char = '.', val ignoreDefault: Boolean = false) {
             chars[coord] = char
         }
         if(!contains(coord)) invalidateRanges()
+    }
+
+    operator fun set(x: Long, y: Long, char: Char) {
+        set(Coord(x, y), char)
     }
 
     operator fun plus(gridString: GridString): GridString {
