@@ -31,10 +31,6 @@ class Day2KtTest {
     private fun part1(data: String): Int {
         val dist = distances()
         val d2 = "r$data"
-//        d2.zipWithNext().forEach {
-//            println(it)
-//            println(dist.get(it.first + "" + it.second))
-//        }
         return d2.zipWithNext().sumOf { dist[it.first + "" + it.second]!! }
     }
 
